@@ -1,0 +1,283 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#faf8f5;--card:#fff;--border:#ece9e3;--text:#1a1714;--muted:#9a9087;--accent:#2d5a3d;--accent-light:#e8f2eb;--danger:#c0392b;--danger-light:#fdecea;--warn:#d97706;--warn-light:#fef3c7;--font-display:'Playfair Display',serif;--font-body:'Plus Jakarta Sans',sans-serif;}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;}
+.app{max-width:700px;margin:0 auto;padding:1.5rem 1rem 3rem;}
+
+/* HEADER */
+.hdr{display:flex;align-items:flex-end;justify-content:space-between;padding:1.5rem 0 1.2rem;border-bottom:1px solid var(--border);margin-bottom:1.4rem;}
+.hdr-left h1{font-family:var(--font-display);font-size:26px;font-weight:600;color:var(--text);letter-spacing:-0.3px;}
+.hdr-left p{font-size:12px;color:var(--muted);margin-top:2px;}
+.hdr-badge{background:var(--accent);color:#fff;font-size:10px;font-weight:600;padding:4px 10px;border-radius:20px;letter-spacing:0.06em;text-transform:uppercase;}
+
+/* MONTH */
+.months{display:flex;gap:5px;overflow-x:auto;margin-bottom:1.2rem;padding-bottom:2px;}
+.months::-webkit-scrollbar{display:none;}
+.m-btn{flex-shrink:0;padding:5px 13px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:12px;font-family:var(--font-body);cursor:pointer;transition:.2s;}
+.m-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+/* SUMMARY */
+.summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:1.2rem;}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;position:relative;overflow:hidden;}
+.sc::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:14px 14px 0 0;}
+.sc.venituri::after{background:var(--accent);}
+.sc.cheltuieli::after{background:var(--danger);}
+.sc.sold::after{background:var(--warn);}
+.sc-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;}
+.sc-val{font-family:var(--font-display);font-size:19px;font-weight:600;}
+.sc.venituri .sc-val{color:var(--accent);}
+.sc.cheltuieli .sc-val{color:var(--danger);}
+.sc.sold .sc-val{color:var(--text);}
+
+/* PROGRESS */
+.prog-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:1.2rem;}
+.prog-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.prog-title{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;}
+.prog-pct{font-size:12px;font-weight:600;color:var(--text);}
+.prog-track{height:7px;background:var(--border);border-radius:4px;overflow:hidden;margin-bottom:14px;}
+.prog-fill{height:100%;border-radius:4px;transition:width .6s ease;}
+.prog-fill.ok{background:linear-gradient(90deg,#2d5a3d,#4a9960);}
+.prog-fill.warn{background:linear-gradient(90deg,#d97706,#f59e0b);}
+.prog-fill.danger{background:linear-gradient(90deg,#c0392b,#e74c3c);}
+.cat-rows{display:flex;flex-direction:column;gap:7px;}
+.cat-r{display:flex;align-items:center;gap:8px;}
+.cat-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.cat-nm{font-size:11.5px;color:var(--muted);min-width:90px;}
+.cat-bw{flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.cat-bf{height:100%;border-radius:2px;transition:width .5s;}
+.cat-v{font-size:11.5px;color:var(--muted);min-width:70px;text-align:right;}
+
+/* ADD FORM */
+.form-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:1.2rem;}
+.form-title{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+input,select{width:100%;padding:9px 12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:var(--font-body);font-size:13px;outline:none;transition:border .2s;-webkit-appearance:none;}
+input:focus,select:focus{border-color:var(--accent);}
+.btn-row{display:flex;gap:8px;margin-top:4px;}
+.btn{padding:9px 18px;border-radius:8px;font-family:var(--font-body);font-size:13px;font-weight:500;cursor:pointer;border:none;transition:.2s;}
+.btn-add{background:var(--accent);color:#fff;flex:1;}
+.btn-add:hover{background:#245030;}
+.btn-clr{background:var(--bg);color:var(--muted);border:1px solid var(--border);}
+
+/* TRANSACTIONS */
+.tx-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:1.2rem;}
+.tx-title{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;}
+.tx-list{display:flex;flex-direction:column;gap:5px;max-height:210px;overflow-y:auto;}
+.tx-list::-webkit-scrollbar{width:3px;}
+.tx-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+.tx-item{display:flex;align-items:center;gap:10px;padding:9px 11px;background:var(--bg);border-radius:9px;border:1px solid var(--border);}
+.tx-ico{font-size:16px;width:26px;text-align:center;flex-shrink:0;}
+.tx-info{flex:1;min-width:0;}
+.tx-desc{font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tx-cat{font-size:10.5px;color:var(--muted);}
+.tx-amt{font-size:13px;font-weight:600;white-space:nowrap;}
+.tx-amt.pos{color:var(--accent);}
+.tx-amt.neg{color:var(--danger);}
+.tx-del{background:none;border:none;color:var(--border);cursor:pointer;font-size:13px;padding:3px 6px;border-radius:4px;flex-shrink:0;}
+.tx-del:hover{color:var(--danger);background:var(--danger-light);}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:1.2rem;}
+
+/* AI SECTION */
+.ai-card{background:var(--accent-light);border:1px solid #b8ddc4;border-radius:14px;padding:1.2rem;}
+.ai-hdr{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.ai-pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:p 2s infinite;}
+@keyframes p{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(.8);}}
+.ai-lbl{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.07em;}
+.ai-txt{font-size:13px;color:#2d5a3d;line-height:1.7;min-height:55px;}
+.ai-txt.loading{color:#7aab87;font-style:italic;}
+.btn-ai{width:100%;margin-top:10px;background:var(--accent);color:#fff;padding:10px;border:none;border-radius:9px;font-family:var(--font-body);font-size:13px;font-weight:500;cursor:pointer;transition:.2s;}
+.btn-ai:hover{background:#245030;}
+.btn-ai:disabled{background:#b8ddc4;color:#7aab87;cursor:not-allowed;}
+
+.saving-goal{background:var(--warn-light);border:1px solid #fcd34d;border-radius:10px;padding:10px 12px;margin-bottom:1.2rem;display:flex;align-items:center;gap:10px;}
+.sg-ico{font-size:18px;}
+.sg-info{flex:1;}
+.sg-lbl{font-size:11px;color:var(--warn);font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
+.sg-val{font-size:13px;color:#92400e;}
+</style>
+
+<div class="app">
+  <div class="hdr">
+    <div class="hdr-left">
+      <h1>Bugetul Meu</h1>
+      <p>Planificator financiar cu inteligență artificială</p>
+    </div>
+    <div class="hdr-badge">✦ AI Powered</div>
+  </div>
+
+  <div class="months" id="months"></div>
+
+  <div class="summary">
+    <div class="sc venituri"><div class="sc-lbl">Venituri</div><div class="sc-val" id="venituri">0 lei</div></div>
+    <div class="sc cheltuieli"><div class="sc-lbl">Cheltuieli</div><div class="sc-val" id="cheltuieli">0 lei</div></div>
+    <div class="sc sold"><div class="sc-lbl">Sold</div><div class="sc-val" id="sold">0 lei</div></div>
+  </div>
+
+  <div class="prog-card">
+    <div class="prog-hdr"><span class="prog-title">Rata cheltuielilor</span><span class="prog-pct" id="pct">0%</span></div>
+    <div class="prog-track"><div class="prog-fill ok" id="progFill" style="width:0%"></div></div>
+    <div class="cat-rows" id="catRows"></div>
+  </div>
+
+  <div id="goalBox" style="display:none" class="saving-goal">
+    <div class="sg-ico">🎯</div>
+    <div class="sg-info">
+      <div class="sg-lbl">Economii luna aceasta</div>
+      <div class="sg-val" id="goalTxt"></div>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="form-title">Adaugă tranzacție</div>
+    <div class="row2">
+      <input type="text" id="desc" placeholder="Descriere (ex: Chirie)" />
+      <input type="number" id="suma" placeholder="Sumă (lei)" min="0" />
+    </div>
+    <div class="row2">
+      <select id="tip">
+        <option value="cheltuiala">Cheltuială</option>
+        <option value="venit">Venit</option>
+      </select>
+      <select id="cat">
+        <option value="Locuință">🏠 Locuință</option>
+        <option value="Mâncare">🍕 Mâncare</option>
+        <option value="Transport">🚗 Transport</option>
+        <option value="Sănătate">💊 Sănătate</option>
+        <option value="Divertisment">🎬 Divertisment</option>
+        <option value="Cumpărături">🛍 Cumpărături</option>
+        <option value="Salariu">💼 Salariu</option>
+        <option value="Altele">📦 Altele</option>
+      </select>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-add" onclick="add()">+ Adaugă</button>
+      <button class="btn btn-clr" onclick="clear_()">Șterge tot</button>
+    </div>
+  </div>
+
+  <div class="tx-card">
+    <div class="tx-title">Tranzacții</div>
+    <div class="tx-list" id="txList"><div class="empty">Nicio tranzacție încă</div></div>
+  </div>
+
+  <div class="ai-card">
+    <div class="ai-hdr"><div class="ai-pulse"></div><div class="ai-lbl">Analiză AI</div></div>
+    <div class="ai-txt" id="aiTxt">Adaugă veniturile și cheltuielile tale, apoi apasă butonul de mai jos pentru o analiză personalizată a bugetului.</div>
+    <button class="btn-ai" id="aiBtn" onclick="analizeaza()">✦ Analizează bugetul meu</button>
+  </div>
+</div>
+
+<script>
+const luni=['Ian','Feb','Mar','Apr','Mai','Iun','Iul','Aug','Sep','Oct','Nov','Dec'];
+const catCol={Locuință:'#2d5a3d',Mâncare:'#d97706',Transport:'#2563eb',Sănătate:'#7c3aed',Divertisment:'#db2777',Cumpărături:'#ea580c',Salariu:'#2d5a3d',Altele:'#6b7280'};
+const catIco={Locuință:'🏠',Mâncare:'🍕',Transport:'🚗',Sănătate:'💊',Divertisment:'🎬',Cumpărături:'🛍',Salariu:'💼',Altele:'📦'};
+let luna=new Date().getMonth(), txs={};
+
+function initLuni(){
+  const el=document.getElementById('months'); el.innerHTML='';
+  luni.forEach((l,i)=>{const b=document.createElement('button');b.className='m-btn'+(i===luna?' active':'');b.textContent=l;b.onclick=()=>{luna=i;initLuni();render();};el.appendChild(b);});
+}
+function getTx(){return txs[luna]||[];}
+function fmt(n){return n.toLocaleString('ro-RO')+ ' lei';}
+
+function add(){
+  const d=document.getElementById('desc').value.trim();
+  const s=parseFloat(document.getElementById('suma').value);
+  const t=document.getElementById('tip').value;
+  const c=document.getElementById('cat').value;
+  if(!d||isNaN(s)||s<=0)return;
+  if(!txs[luna])txs[luna]=[];
+  txs[luna].push({id:Date.now(),d,s,t,c});
+  document.getElementById('desc').value='';document.getElementById('suma').value='';
+  render();
+  document.getElementById('aiTxt').textContent='Buget actualizat. Apasă "Analizează" pentru noi insights.';
+}
+function del_(id){txs[luna]=(txs[luna]||[]).filter(x=>x.id!==id);render();}
+function clear_(){txs[luna]=[];render();}
+
+function render(){
+  const t=getTx();
+  const ven=t.filter(x=>x.t==='venit').reduce((s,x)=>s+x.s,0);
+  const ch=t.filter(x=>x.t==='cheltuiala').reduce((s,x)=>s+x.s,0);
+  const sold=ven-ch;
+  document.getElementById('venituri').textContent=fmt(ven);
+  document.getElementById('cheltuieli').textContent=fmt(ch);
+  const soldEl=document.getElementById('sold');
+  soldEl.textContent=(sold<0?'−':'')+fmt(Math.abs(sold));
+  soldEl.style.color=sold<0?'#c0392b':sold>0?'#2d5a3d':'#1a1714';
+
+  const pct=ven>0?Math.min(100,Math.round(ch/ven*100)):0;
+  document.getElementById('pct').textContent=pct+'%';
+  const fill=document.getElementById('progFill');
+  fill.style.width=pct+'%';
+  fill.className='prog-fill '+(pct>90?'danger':pct>70?'warn':'ok');
+
+  const cats={};
+  t.filter(x=>x.t==='cheltuiala').forEach(x=>{cats[x.c]=(cats[x.c]||0)+x.s;});
+  const maxC=Math.max(...Object.values(cats),1);
+  document.getElementById('catRows').innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`
+    <div class="cat-r">
+      <div class="cat-dot" style="background:${catCol[c]||'#888'}"></div>
+      <div class="cat-nm">${c}</div>
+      <div class="cat-bw"><div class="cat-bf" style="width:${Math.round(v/maxC*100)}%;background:${catCol[c]||'#888'}"></div></div>
+      <div class="cat-v">${fmt(v)}</div>
+    </div>`).join('');
+
+  const goalBox=document.getElementById('goalBox');
+  if(ven>0){goalBox.style.display='flex';document.getElementById('goalTxt').textContent=sold>=0?`Ai economisit ${fmt(sold)} în ${luni[luna]}! 🎉`:`Deficit de ${fmt(Math.abs(sold))} — bugetul depășit.`;}
+  else goalBox.style.display='none';
+
+  const list=document.getElementById('txList');
+  if(!t.length){list.innerHTML='<div class="empty">Nicio tranzacție încă</div>';return;}
+  list.innerHTML=[...t].reverse().map(x=>`
+    <div class="tx-item">
+      <div class="tx-ico">${catIco[x.c]||'📦'}</div>
+      <div class="tx-info"><div class="tx-desc">${x.d}</div><div class="tx-cat">${x.c} · ${luni[luna]}</div></div>
+      <div class="tx-amt ${x.t==='venit'?'pos':'neg'}">${x.t==='venit'?'+':'−'}${fmt(x.s)}</div>
+      <button class="tx-del" onclick="del_(${x.id})">✕</button>
+    </div>`).join('');
+}
+
+async function analizeaza(){
+  const t=getTx();
+  if(!t.length){document.getElementById('aiTxt').textContent='Adaugă mai întâi câteva tranzacții!';return;}
+  const ven=t.filter(x=>x.t==='venit').reduce((s,x)=>s+x.s,0);
+  const ch=t.filter(x=>x.t==='cheltuiala').reduce((s,x)=>s+x.s,0);
+  const cats={};t.filter(x=>x.t==='cheltuiala').forEach(x=>{cats[x.c]=(cats[x.c]||0)+x.s;});
+  const catStr=Object.entries(cats).map(([k,v])=>`${k}: ${v} lei`).join(', ');
+  const btn=document.getElementById('aiBtn'),txt=document.getElementById('aiTxt');
+  btn.disabled=true;btn.textContent='Se analizează...';
+  txt.className='ai-txt loading';txt.textContent='Analizez bugetul tău...';
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      model:'claude-sonnet-4-20250514',max_tokens:1000,
+      messages:[{role:'user',content:`Ești un coach financiar personal prietenos pentru români. Analizează acest buget lunar și oferă 3-4 sfaturi concrete și acționabile. Fii concis, cald și direct. Folosește limba română. Fără headere markdown, doar text simplu cu rânduri separate între puncte. Menționează și regula 50/30/20 dacă e relevant.
+
+Luna: ${luni[luna]}
+Venituri totale: ${ven} lei
+Cheltuieli totale: ${ch} lei
+Sold: ${ven-ch} lei
+Cheltuieli pe categorii: ${catStr||'niciuna'}
+
+Oferă sfaturi oneste și specifice în română.`}]
+    })});
+    const data=await r.json();
+    txt.className='ai-txt';
+    txt.textContent=data.content?.find(c=>c.type==='text')?.text||'Nu am putut genera analiza.';
+  }catch(e){txt.className='ai-txt';txt.textContent='Analiza AI nu este disponibilă momentan.';}
+  btn.disabled=false;btn.textContent='✦ Analizează bugetul meu';
+}
+
+initLuni();
+txs[new Date().getMonth()]=[
+  {id:1,d:'Salariu net',s:4500,t:'venit',c:'Salariu'},
+  {id:2,d:'Chirie apartament',s:1200,t:'cheltuiala',c:'Locuință'},
+  {id:3,d:'Cumpărături Mega Image',s:650,t:'cheltuiala',c:'Mâncare'},
+  {id:4,d:'Abonament STB + Uber',s:180,t:'cheltuiala',c:'Transport'},
+  {id:5,d:'Netflix + Spotify',s:65,t:'cheltuiala',c:'Divertisment'},
+  {id:6,d:'Farmacii',s:90,t:'cheltuiala',c:'Sănătate'},
+];
+render();
+</script>
